@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konversi Kecepatan Internet - Mbps ke MB/s</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .rumus-box {
+            background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .rumus-box .rumus {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .rumus-box p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        
+        .converter-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #00b4db;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        
+        /* Animasi bounce ringan */
+        @keyframes bounce {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.97); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes bounceResult {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .bounce-animation {
+            animation: bounce 0.2s ease;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f4f8;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #00b4db;
+            display: none;
+        }
+        
+        .result-bounce {
+            animation: bounceResult 0.25s ease;
+        }
+        
+        .result h3 {
+            margin: 0 0 10px 0;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .result .amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00b4db;
+            margin: 0;
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .switch-btn {
+            background: #f0f0f0;
+            color: #555;
+            margin-top: 10px;
+        }
+        
+        .switch-btn:hover {
+            background: #e0e0e0;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #856404;
+        }
+        
+        /* Animasi bounce untuk rumus box */
+        .rumus-bounce {
+            animation: bounceResult 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Konversi Kecepatan Internet</h1>
+        <div class="subtitle">Mbps (Megabit) ↔ MB/s (MegaByte)</div>
+        
+        <div class="rumus-box" id="rumusBox">
+            <p>📐 Rumus Konversi</p>
+            <div class="rumus">8 Mbps = 1 MB/s</div>
+            <p>Mbps ÷ 8 = MB/s | MB/s × 8 = Mbps</p>
+        </div>
+        
+        <div class="converter-box">
+            <div class="input-group">
+                <label id="inputLabel">Masukkan nilai (Mbps):</label>
+                <input type="number" id="nilai" placeholder="Contoh: 8" step="any">
+                <div class="error" id="error">Harap masukkan angka yang valid!</div>
+            </div>
+            
+            <button onclick="konversiWithBounce()" id="btnKonversi">Konversi ke MB/s →</button>
+            <button onclick="switchModeWithBounce()" class="switch-btn">🔄 Tukar Mode (Mbps ↔ MB/s)</button>
+        </div>
+        
+        <div class="result" id="result">
+            <h3 id="resultLabel">Hasil Konversi</h3>
+            <p class="amount" id="hasil"></p>
+        </div>
+        
+        <div class="note">
+            💡 <strong>Catatan:</strong><br>
+            • Mbps = Megabit per second (kecepatan internet dari provider)<br>
+            • MB/s = MegaByte per second (kecepatan download yang terlihat)<br>
+            • Contoh: Internet 8 Mbps = Kecepatan download 1 MB/s
+        </div>
+        
+        <div class="footer">
+            ⚡ 8 Mbps = 1 MB/s
+        </div>
+    </div>
+    
+    <script>
+        let mode = "Mbps_TO_MBps"; // Mbps_TO_MBps atau MBps_TO_Mbps
+        
+        // Fungsi animasi bounce untuk tombol
+        function animateButton(btn) {
+            btn.classList.add('bounce-animation');
+            setTimeout(() => {
+                btn.classList.remove('bounce-animation');
+            }, 200);
+        }
+        
+        // Fungsi animasi untuk result
+        function animateResult() {
+            let resultDiv = document.getElementById('result');
+            resultDiv.classList.add('result-bounce');
+            setTimeout(() => {
+                resultDiv.classList.remove('result-bounce');
+            }, 250);
+        }
+        
+        // Fungsi animasi untuk rumus box
+        function animateRumus() {
+            let rumusBox = document.getElementById('rumusBox');
+            rumusBox.classList.add('rumus-bounce');
+            setTimeout(() => {
+                rumusBox.classList.remove('rumus-bounce');
+            }, 200);
+        }
+        
+        function konversiWithBounce() {
+            let btn = document.getElementById('btnKonversi');
+            animateButton(btn);
+            
+            let nilai = document.getElementById('nilai').value;
+            let errorDiv = document.getElementById('error');
+            let resultDiv = document.getElementById('result');
+            let hasilSpan = document.getElementById('hasil');
+            let resultLabel = document.getElementById('resultLabel');
+            
+            // Validasi input
+            if (nilai === "" || isNaN(nilai) || nilai <= 0) {
+                errorDiv.style.display = 'block';
+                resultDiv.style.display = 'none';
+                return;
+            }
+            
+            // Sembunyikan error
+            errorDiv.style.display = 'none';
+            
+            let nilaiNum = parseFloat(nilai);
+            let hasil;
+            let dari, ke;
+            
+            // Konversi sesuai mode
+            if (mode === "Mbps_TO_MBps") {
+                // Mbps ke MB/s: bagi 8
+                hasil = nilaiNum / 8;
+                dari = "Mbps";
+                ke = "MB/s";
+                resultLabel.innerHTML = "Hasil Konversi (Mbps → MB/s):";
+            } else {
+                // MB/s ke Mbps: kali 8
+                hasil = nilaiNum * 8;
+                dari = "MB/s";
+                ke = "Mbps";
+                resultLabel.innerHTML = "Hasil Konversi (MB/s → Mbps):";
+            }
+            
+            // Format angka (2 desimal)
+            let formattedNilai = nilaiNum.toFixed(2);
+            let formattedHasil = hasil.toFixed(2);
+            
+            // Tampilkan hasil dengan animasi
+            hasilSpan.innerHTML = `${formattedNilai} ${dari} = ${formattedHasil} ${ke}`;
+            resultDiv.style.display = 'block';
+            animateResult();
+        }
+        
+        function switchModeWithBounce() {
+            let btn = document.querySelector('.switch-btn');
+            animateButton(btn);
+            animateRumus();
+            
+            let btnKonversi = document.getElementById('btnKonversi');
+            let inputLabel = document.getElementById('inputLabel');
+            let nilaiInput = document.getElementById('nilai');
+            let resultDiv = document.getElementById('result');
+            
+            if (mode === "Mbps_TO_MBps") {
+                mode = "MBps_TO_Mbps";
+                btnKonversi.innerHTML = "Konversi ke Mbps →";
+                inputLabel.innerHTML = "Masukkan nilai (MB/s):";
+                nilaiInput.placeholder = "Contoh: 1";
+                resultDiv.style.display = 'none';
+                nilaiInput.value = "";
+            } else {
+                mode = "Mbps_TO_MBps";
+                btnKonversi.innerHTML = "Konversi ke MB/s →";
+                inputLabel.innerHTML = "Masukkan nilai (Mbps):";
+                nilaiInput.placeholder = "Contoh: 8";
+                resultDiv.style.display = 'none';
+                nilaiInput.value = "";
+            }
+        }
+        
+        // Biar bisa enter dengan animasi
+        document.getElementById('nilai').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                konversiWithBounce();
+            }
+        });
+        
+        // Animasi saat fokus ke input (opsional, ringan)
+        document.getElementById('nilai').addEventListener('focus', function() {
+            this.style.transform = 'scale(1.01)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        });
+    </script>
+</body>
+</html>
